@@ -1,0 +1,114 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../home/home.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <img class="navbar-brand" src="https://png.pngtree.com/png-vector/20220930/ourmid/pngtree-shopping-logo-design-for-online-store-website-png-image_6239056.png">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../home/home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../products/products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link selected" href="#">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="cart" href="../cart/cart.html">Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="authLink" href="../login/login.html">Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container my-3">
+        <div class="row">
+            <div class="col-md-8">
+                <h1>🛍️ About Us</h1>
+
+                <p>
+                    Welcome to [Your Store Name], your trusted online destination for quality products and a seamless shopping experience.
+                    Our mission is simple — to bring you the latest and best items at fair prices, with service you can always rely on.
+                    <br><br>
+                    At [Your Store Name], we believe shopping should be easy, enjoyable, and inspiring.
+                    From trendy everyday essentials to unique finds, we carefully select every product to ensure it meets our high standards of quality and style.
+                    <br><br>
+                    We are more than just an online store — we’re a community built on trust, passion, and innovation.
+                    Our team is dedicated to providing excellent customer support, fast delivery, and secure checkout, so you can shop with confidence every time.
+                    <br><br>
+                    Thank you for choosing us and being part of our journey!
+                    Your satisfaction is what drives us forward. 💙
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h2 class="header-logo">Logo</h2>
+
+        <div class="footer-info">
+            <div class="footer-left">
+                <p>+1 201 127 7344</p>
+                <p>examplemail@mail.com</p>
+            </div>
+            <div class="footer-right">
+                <p>@example.com</p>
+                <p>Example st. 12, London UK</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="../auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function() {
+            const updateAuthLink = () => {
+                const authLink = document.getElementById('authLink');
+                if (isLoggedIn()) {
+                    const user = getUser();
+                    authLink.textContent = 'Logout (' + user.firstName + ')';
+                    authLink.href = '#';
+                    authLink.onclick = (e) => {
+                        e.preventDefault();
+                        logout();
+                    };
+                } else {
+                    authLink.textContent = 'Login';
+                    authLink.href = '../login/login.html';
+                    authLink.onclick = null;
+                }
+            };
+
+            updateAuthLink();
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+
+            const refreshCart = () => {
+                $('#cart').text(`Cart (${cart.length})`);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                console.log(cart)
+            }
+
+            refreshCart(); 
+        });
+    </script>
+</body>
+</html>

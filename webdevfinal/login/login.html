@@ -1,0 +1,129 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Online Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            padding: 40px;
+        }
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .form-control {
+            margin-bottom: 15px;
+        }
+        .btn-submit {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .toggle-text {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .error {
+            color: #dc3545;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .success {
+            color: #28a745;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div id="loginForm">
+            <h2>Login</h2>
+            <div id="loginError" class="error"></div>
+            <input type="email" class="form-control" id="loginEmail" placeholder="Email">
+            <input type="password" class="form-control" id="loginPassword" placeholder="Password">
+            <button class="btn btn-primary btn-submit" onclick="handleLogin()">Login</button>
+            <div class="toggle-text">
+                Don't have an account? <a href="#" onclick="toggleForms()">Register</a>
+            </div>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <h2>Register</h2>
+            <div id="registerError" class="error"></div>
+            <input type="text" class="form-control" id="registerFirstName" placeholder="First Name">
+            <input type="text" class="form-control" id="registerSecondName" placeholder="Last Name">
+            <input type="email" class="form-control" id="registerEmail" placeholder="Email">
+            <input type="password" class="form-control" id="registerPassword" placeholder="Password">
+            <button class="btn btn-primary btn-submit" onclick="handleRegister()">Register</button>
+            <div class="toggle-text">
+                Already have an account? <a href="#" onclick="toggleForms()">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../auth.js"></script>
+    <script>
+        function toggleForms() {
+            document.getElementById('loginForm').classList.toggle('hidden');
+            document.getElementById('registerForm').classList.toggle('hidden');
+            document.getElementById('loginError').textContent = '';
+            document.getElementById('registerError').textContent = '';
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!email || !password) {
+                errorDiv.textContent = 'Please fill in all fields';
+                return;
+            }
+
+            const result = await login(email, password);
+            if (result.success) {
+                window.location.href = '../home/home.html';
+            } else {
+                errorDiv.textContent = result.message || 'Login failed';
+            }
+        }
+
+        async function handleRegister() {
+            const firstName = document.getElementById('registerFirstName').value;
+            const secondName = document.getElementById('registerSecondName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const errorDiv = document.getElementById('registerError');
+
+            if (!firstName || !secondName || !email || !password) {
+                errorDiv.textContent = 'Please fill in all fields';
+                return;
+            }
+
+            const result = await register(firstName, secondName, email, password);
+            if (result.success) {
+                window.location.href = '../home/home.html';
+            } else {
+                errorDiv.textContent = result.message || 'Registration failed';
+            }
+        }
+    </script>
+</body>
+</html>
